@@ -1,0 +1,37 @@
+﻿@model IEnumerable<ProjectImage>
+@{
+    ViewData["Title"] = "Images";
+}
+<div class="page-head">
+    <div><h1>Images</h1><p class="muted">@Model.Count() images</p></div>
+    <a class="btn btn-primary" asp-action="Create">Add an image</a>
+</div>
+
+@if (TempData["Error"] is string error)
+{
+    <div class="alert">@error</div>
+}
+
+<div class="card">
+    <table class="table">
+        <thead><tr><th></th><th>Project</th><th>URL</th><th class="num">Order</th><th></th></tr></thead>
+        <tbody>
+            @foreach (var i in Model)
+            {
+                <tr>
+                    <td><img class="thumb" src="@i.Url" alt="" /></td>
+                    <td>@i.ProjectTitle</td>
+                    <td class="clip">@i.Url</td>
+                    <td class="num">@i.SortOrder</td>
+                    <td class="actions">
+                        <a class="btn btn-sm" asp-action="Edit" asp-route-id="@i.ImageId">Edit</a>
+                        <form asp-action="Delete" asp-route-id="@i.ImageId" method="post" class="inline"
+                              onsubmit="return confirm('Delete this image?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

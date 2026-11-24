@@ -1,0 +1,34 @@
+﻿@model ProjectImage
+@{
+    ViewData["Title"] = Model.ImageId == 0 ? "Add an image" : "Edit image";
+}
+<h1>@ViewData["Title"]</h1>
+
+<form method="post" class="card narrow">
+    <div asp-validation-summary="All" class="alert"></div>
+
+    <div class="field">
+        <label asp-for="ProjectId">Project</label>
+        <select asp-for="ProjectId" class="form-control" asp-items="(SelectList)ViewBag.Projects">
+            <option value="0">Choose a project…</option>
+        </select>
+        <span asp-validation-for="ProjectId" class="error"></span>
+    </div>
+    <div class="field">
+        <label asp-for="Url">Image URL</label>
+        <input asp-for="Url" class="form-control" />
+        <span asp-validation-for="Url" class="error"></span>
+    </div>
+    <div class="field">
+        <label asp-for="SortOrder">Sort order</label>
+        <input asp-for="SortOrder" type="number" class="form-control" />
+        <span asp-validation-for="SortOrder" class="error"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-action="Index" class="btn btn-link">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

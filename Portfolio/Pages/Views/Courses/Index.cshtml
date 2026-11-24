@@ -1,0 +1,37 @@
+﻿@model IEnumerable<Course>
+@{
+    ViewData["Title"] = "Courses";
+}
+<div class="page-head">
+    <div><h1>Courses</h1><p class="muted">@Model.Count() courses</p></div>
+    <a class="btn btn-primary" asp-action="Create">Add a course</a>
+</div>
+
+@if (TempData["Error"] is string error)
+{
+    <div class="alert">@error</div>
+}
+
+<div class="card">
+    <table class="table">
+        <thead><tr><th>Code</th><th>Title</th><th>Term</th><th class="num">Projects</th><th></th></tr></thead>
+        <tbody>
+            @foreach (var c in Model)
+            {
+                <tr>
+                    <td><span class="tag">@c.Code</span></td>
+                    <td>@c.Title</td>
+                    <td>@c.Term</td>
+                    <td class="num">@c.ProjectCount</td>
+                    <td class="actions">
+                        <a class="btn btn-sm" asp-action="Edit" asp-route-id="@c.CourseId">Edit</a>
+                        <form asp-action="Delete" asp-route-id="@c.CourseId" method="post" class="inline"
+                              onsubmit="return confirm('Delete this course?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

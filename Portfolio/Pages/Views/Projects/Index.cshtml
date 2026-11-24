@@ -1,0 +1,24 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Portfolio.Data;
+using Portfolio.Models;
+
+namespace Portfolio.Pages.Views.Projects;
+
+public class IndexModel : PageModel
+{
+private readonly ProjectRepository _projects;
+public IndexModel(ProjectRepository projects) => _projects = projects;
+
+public List<Project>
+Projects { get; set; } = new();
+
+public async Task OnGetAsync() => Projects = await _projects.GetAllAsync();
+
+public async Task<IActionResult>
+OnPostDeleteAsync(int id)
+{
+await _projects.DeleteAsync(id);
+return RedirectToPage();
+}
+}

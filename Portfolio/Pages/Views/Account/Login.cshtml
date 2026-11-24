@@ -1,0 +1,17 @@
+﻿@{
+    ViewData["Title"] = "Editor login";
+}
+<div class="card narrow">
+    <h1>Editor login</h1>
+    <p class="muted">Sign in to add or change courses, projects and images.</p>
+    <form method="post">
+        <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+        <div asp-validation-summary="All" class="alert"></div>
+        <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" class="form-control" autofocus />
+        </div>
+        <button type="submit" class="btn btn-primary">Sign in</button>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-link">Back to portfolio</a>
+    </form>
+</div>

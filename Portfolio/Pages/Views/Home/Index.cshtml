@@ -1,0 +1,85 @@
+﻿@model HomeViewModel
+@{
+    ViewData["Title"] = "My portfolio";
+}
+
+<section class="hero">
+    <h1>My portfolio</h1>
+    <p class="muted">Courses I have taken, and the projects I built in them.</p>
+</section>
+
+@if (Model.Upcoming.Count > 0)
+{
+    <h2>Upcoming deadlines</h2>
+    <div class="card">
+        <table class="table">
+            <tbody>
+                @foreach (var p in Model.Upcoming)
+                {
+                    <tr class="@(p.IsOverdue ? "row-overdue" : "")">
+                        <td><a asp-action="Project" asp-route-id="@p.ProjectId">@p.Title</a> <span class="muted">· @p.CourseCode</span></td>
+                        <td>@p.DueDate!.Value.ToString("ddd d MMM yyyy")</td>
+                        <td class="actions">
+                            @if (p.IsOverdue)
+                            {
+                                <span class="badge badge-late">overdue</span>
+                            }
+                            else if (p.DaysLeft == 0)
+                            {
+
+                                <span class="badge badge-soon">today</span>
+                            }
+                            else
+                            {
+
+                                <span class="badge badge-todo">@p.DaysLeft days left</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+<h2>Courses</h2>
+<div class="grid">
+    @foreach (var c in Model.Courses)
+    {
+        <div class="card">
+            <span class="tag">@c.Code</span>
+            <h3><a asp-action="Course" asp-route-id="@c.CourseId">@c.Title</a></h3>
+            <p class="muted">@c.Term · @c.ProjectCount project@(c.ProjectCount == 1 ? "" : "s")</p>
+            @if (!string.IsNullOrEmpty(c.Description))
+            {
+                <p>@c.Description</p>
+            }
+        </div>
+    }
+</div>
+
+<h2>Projects</h2>
+<div class="grid">
+    @foreach (var p in Model.Projects)
+    {
+        <article class="card project">
+            @if (!string.IsNullOrEmpty(p.CoverUrl))
+            {
+                <img class="cover" src="@p.CoverUrl" alt="@p.Title" />
+            }
+            else
+            {
+                <div class="cover placeholder"></div>
+            }
+            <h3><a asp-action="Project" asp-route-id="@p.ProjectId">@p.Title</a></h3>
+            <p class="muted">
+                @p.CourseCode · @p.YearCompleted
+                <span class="badge @(p.Status == "Done" ? "badge-done" : p.Status == "In progress" ? "badge-doing" : "badge-todo")">@p.Status</span>
+            </p>
+            @if (!string.IsNullOrEmpty(p.Summary))
+            {
+                <p>@p.Summary</p>
+            }
+        </article>
+    }
+</div>
