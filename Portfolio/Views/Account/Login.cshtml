@@ -1,0 +1,57 @@
+﻿@{
+    ViewData["Title"] = "Editor Login";
+}
+
+<div class="login-wrapper">
+
+    <div class="login-card">
+
+        <span class="section-label">PRIVATE ACCESS</span>
+
+        <h1>Editor Login</h1>
+
+        <p class="muted">
+            Sign in to manage your portfolio.
+        </p>
+
+        <form asp-action="Login" method="post">
+
+            <div asp-validation-summary="All"
+                 class="text-danger mb-3">
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Editor Password
+                </label>
+
+                <input type="password"
+                       name="password"
+                       class="form-control"
+                       required
+                       autocomplete="current-password"
+                       placeholder="Enter your password" />
+
+            </div>
+
+            <button type="submit"
+                    class="btn-primary-custom w-100">
+                Sign In
+            </button>
+
+        </form>
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="card-link">
+            ← Back to Portfolio
+        </a>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,51 @@
+﻿@model Course
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<section class="section">
+
+    <span class="section-label">@Model.Code</span>
+
+    <h1>@Model.Title</h1>
+
+    <p class="muted">@Model.Term</p>
+
+    <p>@Model.Description</p>
+
+    <h2 class="mt-5">Projects in this Course</h2>
+
+    <div class="grid">
+
+        @foreach (var p in Model.Projects)
+        {
+            <article class="portfolio-card">
+
+                <h3>@p.Title</h3>
+
+                <p>@p.Summary</p>
+
+                <span class="tag">@p.Status</span>
+
+                <a asp-action="Project"
+                   asp-route-id="@p.ProjectId"
+                   class="card-link">
+                    View Project →
+                </a>
+
+            </article>
+        }
+
+    </div>
+
+    @if (Model.Projects.Count == 0)
+    {
+        <p>No projects have been added to this course.</p>
+    }
+
+    <a asp-action="Index" class="btn-secondary-custom">
+        ← Back to Home
+    </a>
+
+</section>

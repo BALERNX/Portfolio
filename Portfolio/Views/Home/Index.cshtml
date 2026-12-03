@@ -1,0 +1,201 @@
+﻿@model Portfolio.Models.HomeViewModel
+
+@{
+    ViewData["Title"] = "Player One — Portfolio";
+}
+
+<main class="retro-page">
+
+    <section class="retro-hero">
+        <div class="retro-topline">
+            <span>INSERT COIN</span>
+            <span>PLAYER 01</span>
+        </div>
+
+        <p class="retro-kicker">ACADEMIC GAME LOG</p>
+        <h1 class="retro-title">
+            PLAYER<br />
+            <span>ONE<span class="retro-cursor">_</span></span>
+        </h1>
+
+        <p class="retro-intro">
+            Courses cleared. Projects built. New levels unlocked.
+        </p>
+
+        <div class="retro-hero-actions">
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="retro-button">
+                START EXPLORING <span aria-hidden="true">▶</span>
+            </a>
+        </div>
+
+        <div class="retro-stats">
+            <div>
+                <span class="retro-stat-label">COURSES</span>
+                <strong>@Model.Courses.Count</strong>
+            </div>
+            <div>
+                <span class="retro-stat-label">PROJECTS</span>
+                <strong>@Model.Projects.Count</strong>
+            </div>
+            <div>
+                <span class="retro-stat-label">STATUS</span>
+                <strong class="retro-online">ONLINE</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="retro-section">
+        <div class="retro-section-heading">
+            <p class="retro-kicker">STAGE 01</p>
+            <h2>COURSE SELECT</h2>
+            <p>Subjects and skills collected along the way.</p>
+        </div>
+
+        @if (Model.Courses.Count == 0)
+        {
+            <div class="retro-empty">NO COURSES FOUND — CHECK BACK SOON</div>
+        }
+        else
+        {
+            <div class="retro-grid">
+                @foreach (var course in Model.Courses)
+                {
+                    <article class="retro-card retro-course-card">
+                        <div class="retro-card-top">
+                            <span>COURSE FILE</span>
+                            <span>◆</span>
+                        </div>
+
+                        <p class="retro-course-code">@course.Code</p>
+                        <h3>@course.Title</h3>
+                        <p class="retro-muted">@course.Term</p>
+
+                        <div class="retro-card-footer">
+                            <span>@course.ProjectCount PROJECTS</span>
+                            <a asp-controller="Home"
+                               asp-action="Course"
+                               asp-route-id="@course.CourseId"
+                               class="retro-text-link">
+                                OPEN FILE →
+                            </a>
+                        </div>
+                    </article>
+                }
+            </div>
+        }
+    </section>
+
+    <section class="retro-section">
+        <div class="retro-section-heading">
+            <p class="retro-kicker">STAGE 02</p>
+            <h2>PROJECT ARCADE</h2>
+            <p>Builds, experiments, and completed quests.</p>
+        </div>
+
+        @if (Model.Projects.Count == 0)
+        {
+            <div class="retro-empty">NO PROJECTS YET — THE GAME IS LOADING</div>
+        }
+        else
+        {
+            <div class="retro-grid retro-project-grid">
+                @foreach (var project in Model.Projects)
+                {
+                    <article class="retro-card retro-project-card">
+                        <a asp-controller="Home"
+                           asp-action="Project"
+                           asp-route-id="@project.ProjectId"
+                           class="retro-project-image-link"
+                           aria-label="View @project.Title">
+
+                            @if (!string.IsNullOrWhiteSpace(project.CoverUrl))
+                            {
+                                <img src="@project.CoverUrl"
+                                     class="retro-project-image"
+                                     alt="Cover image for @project.Title"
+                                     loading="lazy" />
+                            }
+                            else
+                            {
+                                <div class="retro-image-placeholder">
+                                    <span>NO PREVIEW</span>
+                                    <strong>?</strong>
+                                </div>
+                            }
+                        </a>
+
+                        <div class="retro-project-content">
+                            <div class="retro-card-top">
+                                <span>@project.CourseCode</span>
+                                <span>LVL @project.YearCompleted</span>
+                            </div>
+
+                            <h3>@project.Title</h3>
+                            <p class="retro-project-summary">@project.Summary</p>
+
+                            <div class="retro-card-footer">
+                                <span class="retro-status">@project.Status</span>
+                                <a asp-controller="Home"
+                                   asp-action="Project"
+                                   asp-route-id="@project.ProjectId"
+                                   class="retro-text-link">
+                                    PLAY →
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                }
+            </div>
+        }
+    </section>
+
+    <section class="retro-section retro-deadline-section">
+        <div class="retro-section-heading">
+            <p class="retro-kicker">BONUS ROUND</p>
+            <h2>UPCOMING QUESTS</h2>
+            <p>Deadlines and projects still in progress.</p>
+        </div>
+
+        @if (Model.Upcoming.Count == 0)
+        {
+            <div class="retro-empty">NO ACTIVE QUESTS — YOU’RE ALL CAUGHT UP</div>
+        }
+        else
+        {
+            <div class="retro-quest-list">
+                @foreach (var item in Model.Upcoming)
+                {
+                    <article class="retro-quest">
+                        <div>
+                            <p class="retro-quest-course">@item.CourseCode</p>
+                            <h3>@item.Title</h3>
+                            <p class="retro-muted">
+                                DUE:
+                                @(item.DueDate?.ToString("MMM dd, yyyy") ?? "NOT SET")
+                            </p>
+                        </div>
+
+                        @if (item.IsOverdue)
+                        {
+                            <span class="retro-quest-status retro-overdue">OVERDUE</span>
+                        }
+                        else
+                        {
+                            <span class="retro-quest-status">
+                                @item.DaysLeft DAYS LEFT
+                            </span>
+                        }
+                    </article>
+                }
+            </div>
+        }
+    </section>
+
+    <footer class="retro-footer">
+        <span>END OF LEVEL</span>
+        <span>THANKS FOR PLAYING ✦</span>
+    </footer>
+
+</main>

@@ -1,0 +1,87 @@
+﻿@model ProjectImage
+
+@{
+    bool editing = Model.ImageId > 0;
+
+    ViewData["Title"] = editing ? "Edit Image" : "Add Image";
+}
+
+<section class="form-card">
+
+    <span class="section-label">IMAGE MANAGEMENT</span>
+
+    <h1>@ViewData["Title"]</h1>
+
+    <form asp-action="@(editing ? "Edit" : "Create")"
+          asp-route-id="@Model.ImageId"
+          method="post">
+
+        <div asp-validation-summary="All"
+             class="text-danger mb-3">
+        </div>
+
+        <div class="mb-3">
+
+            <label asp-for="ProjectId" class="form-label">
+                Select Project
+            </label>
+
+            <select asp-for="ProjectId"
+                    asp-items="ViewBag.Projects"
+                    class="form-select">
+
+                <option value="">Choose a project</option>
+
+            </select>
+
+            <span asp-validation-for="ProjectId"
+                  class="text-danger"></span>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label asp-for="Url" class="form-label">
+                Public Image URL
+            </label>
+
+            <input asp-for="Url"
+                   class="form-control"
+                   placeholder="https://i.pinimg.com/736x/fe/78/1a/fe781a545b1844367667b4573e139903.jpg" />
+
+            <span asp-validation-for="Url"
+                  class="text-danger"></span>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label asp-for="SortOrder" class="form-label">
+                Display Order
+            </label>
+
+            <input asp-for="SortOrder"
+                   type="number"
+                   min="0"
+                   class="form-control" />
+
+            <span asp-validation-for="SortOrder"
+                  class="text-danger"></span>
+
+        </div>
+
+        <button type="submit" class="btn-primary-custom">
+            @(editing ? "Save Image" : "Add Image")
+        </button>
+
+        <a asp-action="Index" class="btn-secondary-custom">
+            Cancel
+        </a>
+
+    </form>
+
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

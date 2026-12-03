@@ -1,0 +1,110 @@
+﻿@model MediaPageModel
+
+@{
+    ViewData["Title"] = "Manage Media";
+    var project = Model.Project;
+}
+
+<h1 class="mb-1">@project.Title</h1>
+<p class="text-muted">Add or delete this project's images and video.</p>
+
+@if (TempData["Success"] is string ok)
+{
+    <div class="alert alert-success">@ok</div>
+}
+@if (TempData["Error"] is string err)
+{
+    <div class="alert alert-danger">@err</div>
+}
+
+<!-- ================= IMAGES ================= -->
+<h2 class="h4 mt-4">Images (@Model.Images.Count)</h2>
+
+@if (Model.Images.Count == 0)
+{
+    <p class="text-muted">No images yet.</p>
+}
+else
+{
+    <div class="row g-3 mb-4">
+        @foreach (var img in Model.Images)
+        {
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="card h-100">
+                    <img src="@img.Url" alt="@project.Title" class="card-img-top"
+                         style="height:150px;object-fit:cover" />
+                    <div class="card-body p-2">
+                        <form asp-action="DeleteImage" asp-route-id="@project.ProjectId"
+                              asp-route-imageId="@img.ImageId" method="post"
+                              onsubmit="return confirm('Delete this image?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger w-100">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+<form asp-action="AddImages" asp-route-id="@project.ProjectId"
+      method="post" enctype="multipart/form-data" class="card card-body mb-5" style="max-width:40rem">
+
+    <div class="mb-3">
+        <label class="form-label">Upload images (JPG, PNG, GIF, WEBP, up to 5 MB each)</label>
+        <input type="file" name="files" multiple accept=".jpg,.jpeg,.png,.gif,.webp" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">…or paste an image URL</label>
+        <input type="text" name="imageUrl" class="form-control" placeholder="https://example.com/image.jpg" />
+    </div>
+
+    <div><button type="submit" class="btn btn-primary">Add images</button></div>
+</form>
+
+<!-- ================= VIDEO ================= -->
+<h2 class="h4">Video</h2>
+
+@if (Model.VideoFileUrl is not null)
+{
+    <video controls preload="metadata" class="w-100 mb-3" style="max-width:40rem" src="@Model.VideoFileUrl"></video>
+}
+else if (Model.YouTubeEmbedUrl is not null)
+{
+    <div class="ratio ratio-16x9 mb-3" style="max-width:40rem">
+        <iframe src="@Model.YouTubeEmbedUrl" title="Project video" allowfullscreen></iframe>
+    </div>
+}
+else
+{
+    <p class="text-muted">No video yet.</p>
+}
+
+@if (Model.VideoFileUrl is not null || Model.YouTubeEmbedUrl is not null)
+{
+    <form asp-action="RemoveVideo" asp-route-id="@project.ProjectId" method="post"
+          onsubmit="return confirm('Remove the video?');" class="mb-4">
+        <button type="submit" class="btn btn-sm btn-outline-danger">Remove video</button>
+    </form>
+}
+
+<form asp-action="SaveVideo" asp-route-id="@project.ProjectId"
+      method="post" enctype="multipart/form-data" class="card card-body mb-4" style="max-width:40rem">
+
+    <div class="mb-3">
+        <label class="form-label">Upload a video (MP4 or WEBM, up to 100 MB)</label>
+        <input type="file" name="videoFile" accept=".mp4,.webm" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">…or paste a YouTube link</label>
+        <input type="text" name="videoUrl" class="form-control" placeholder="https://www.youtube.com/watch?v=..." />
+    </div>
+
+    <p class="text-muted small">A project has one video. Saving a new one replaces the old one.</p>
+
+    <div><button type="submit" class="btn btn-primary">Save video</button></div>
+</form>
+
+<a asp-controller="Projects" asp-action="Edit" asp-route-id="@project.ProjectId" class="btn btn-link px-0">Edit project details</a>
+<a asp-controller="Projects" asp-action="Index" class="btn btn-link">Back to projects</a>

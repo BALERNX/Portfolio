@@ -1,0 +1,212 @@
+﻿@model Portfolio.Models.Project
+
+@{
+    bool editing = Model.ProjectId > 0;
+
+    ViewData["Title"] = editing ? "Edit Project" : "Add Project";
+}
+
+<section class="form-card">
+
+    <span class="section-label">PROJECT MANAGEMENT</span>
+
+    <h1>@ViewData["Title"]</h1>
+
+    <p class="muted">
+        @(editing
+            ? "Update your project information and images."
+            : "Add a new project to your portfolio.")
+    </p>
+
+    <form asp-controller="Projects"
+          asp-action="@(editing ? "Edit" : "Create")"
+          asp-route-id="@(editing ? Model.ProjectId : null)"
+          method="post">
+
+        <div asp-validation-summary="All"
+             class="text-danger mb-3">
+        </div>
+
+        <!-- COURSE -->
+        <div class="mb-3">
+
+            <label asp-for="CourseId" class="form-label">
+                Course
+            </label>
+
+            <select asp-for="CourseId"
+                    asp-items="ViewBag.Courses"
+                    class="form-select">
+
+                <option value="">Select a course</option>
+
+            </select>
+
+            <span asp-validation-for="CourseId"
+                  class="text-danger"></span>
+
+        </div>
+
+        <!-- PROJECT TITLE -->
+        <div class="mb-3">
+
+            <label asp-for="Title" class="form-label">
+                Project Title
+            </label>
+
+            <input asp-for="Title"
+                   class="form-control"
+                   placeholder="Enter your project title" />
+
+            <span asp-validation-for="Title"
+                  class="text-danger"></span>
+
+        </div>
+
+        <!-- DESCRIPTION -->
+        <div class="mb-3">
+
+            <label asp-for="Summary" class="form-label">
+                Project Description
+            </label>
+
+            <textarea asp-for="Summary"
+                      class="form-control"
+                      rows="4"
+                      placeholder="Describe your project..."></textarea>
+
+            <span asp-validation-for="Summary"
+                  class="text-danger"></span>
+
+        </div>
+
+        <!-- YEAR COMPLETED -->
+        <div class="mb-3">
+
+            <label asp-for="YearCompleted" class="form-label">
+                Year Completed
+            </label>
+
+            <input asp-for="YearCompleted"
+                   type="number"
+                   class="form-control"
+                   placeholder="2026" />
+
+            <span asp-validation-for="YearCompleted"
+                  class="text-danger"></span>
+
+        </div>
+
+        <!-- STATUS -->
+        <div class="mb-3">
+
+            <label asp-for="Status" class="form-label">
+                Project Status
+            </label>
+
+            <select asp-for="Status"
+                    class="form-select">
+
+                <option value="">Select project status</option>
+                <option value="Done">Done</option>
+                <option value="In progress">In progress</option>
+                <option value="Planned">Planned</option>
+
+            </select>
+
+            <span asp-validation-for="Status"
+                  class="text-danger"></span>
+
+        </div>
+
+        <!-- DUE DATE -->
+        <div class="mb-3">
+
+            <label asp-for="DueDate" class="form-label">
+                Due Date (Optional)
+            </label>
+
+            <input asp-for="DueDate"
+                   type="date"
+                   class="form-control" />
+
+            <span asp-validation-for="DueDate"
+                  class="text-danger"></span>
+
+        </div>
+
+        <!-- VIDEO URL -->
+        <div class="mb-3">
+
+            <label asp-for="VideoUrl" class="form-label">
+                YouTube Video URL (Optional)
+            </label>
+
+            <input asp-for="VideoUrl"
+                   type="url"
+                   class="form-control"
+                   placeholder="https://www.youtube.com/watch?v=..." />
+
+            <span asp-validation-for="VideoUrl"
+                  class="text-danger"></span>
+
+            <small class="text-muted">
+                Paste a valid YouTube video link.
+            </small>
+
+        </div>
+
+        <!-- PROJECT IMAGE URLS -->
+        <div class="mb-4">
+
+            <label asp-for="ImageUrlsText" class="form-label">
+                Project Image URLs
+            </label>
+
+            <textarea asp-for="ImageUrlsText"
+                      class="form-control"
+                      rows="6"
+                      placeholder="https://example.com/image1.jpg&#10;https://example.com/image2.jpg"
+                      data-val="true"
+                      data-val-imageurls="Every image URL must start with HTTP or HTTPS."></textarea>
+
+            <span asp-validation-for="ImageUrlsText"
+                  class="text-danger"></span>
+
+            <small class="text-muted">
+                Enter one public image URL per line.
+                Duplicate URLs are not allowed.
+                When editing, the submitted list replaces the existing images.
+            </small>
+
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="d-flex gap-2 flex-wrap">
+
+            <button type="submit"
+                    class="btn-primary-custom">
+
+                @(editing ? "Save Changes" : "Add Project")
+
+            </button>
+
+            <a asp-controller="Projects"
+               asp-action="Index"
+               class="btn-secondary-custom">
+
+                Cancel
+
+            </a>
+
+        </div>
+
+    </form>
+
+</section>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+}

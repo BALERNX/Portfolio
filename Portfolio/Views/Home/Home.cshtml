@@ -1,0 +1,44 @@
+﻿<section class="mb-5">
+    <h2 class="mb-3">My Projects</h2>
+
+    @if (Model.Projects.Count == 0)
+    {
+        <p class="text-muted">No projects have been added yet.</p>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var project in Model.Projects)
+            {
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100 shadow-sm">
+
+                        <a asp-controller="Home"
+                           asp-action="Project"
+                           asp-route-id="@project.ProjectId">
+                            <img src="https://i.pinimg.com/736x/fe/78/1a/fe781a545b1844367667b4573e139903.jpg"
+                                 class="card-img-top"
+                                 alt="Cover image for @project.Title"
+                                 style="height:200px; object-fit:cover;" />
+                        </a>
+
+                        <div class="card-body">
+                            <h5 class="card-title">@project.Title</h5>
+
+                            <p class="text-muted">@project.CourseCode</p>
+                            <p>@project.Summary</p>
+                            <p>Year: @project.YearCompleted</p>
+                            <p>Status: @project.Status</p>
+
+                            <a asp-controller="Home"
+                               asp-action="Project"
+                               asp-route-id="@project.ProjectId"
+                               class="btn btn-primary">
+                                View Project
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }

@@ -1,0 +1,142 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] | Portfolio Command</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap"
+          rel="stylesheet" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+</head>
+
+<body>
+    <div class="site-shell">
+
+        <!-- Animated mobile-suit background -->
+        <div class="mecha-background" aria-hidden="true">
+            <svg class="mecha-scene" viewBox="0 0 1200 800" preserveAspectRatio="none">
+                <g class="mecha mecha-one">
+                    <g class="mecha-shape">
+                        <polygon points="92,65 116,24 140,65 132,105 100,105" />
+                        <polygon points="105,27 116,0 127,27" />
+                        <rect x="102" y="74" width="28" height="8" />
+                        <polygon points="84,112 148,112 169,180 151,229 81,229 63,180" />
+                        <polygon points="91,122 141,122 132,165 100,165" />
+                        <polygon points="105,173 129,173 138,218 96,218" />
+                        <polygon points="64,122 31,105 9,144 26,193 69,184" />
+                        <polygon points="148,122 181,105 203,144 186,193 143,184" />
+                        <polygon points="27,194 58,188 63,277 39,301 18,273" />
+                        <polygon points="185,194 154,188 149,277 173,301 194,273" />
+                        <polygon points="82,229 150,229 143,265 88,265" />
+                        <polygon points="88,265 116,265 108,349 91,349" />
+                        <polygon points="116,265 144,265 161,349 144,349" />
+                        <polygon points="91,349 108,349 113,440 75,440 67,421" />
+                        <polygon points="144,349 161,349 185,421 177,440 139,440" />
+                        <polygon points="67,421 113,421 119,453 61,453" />
+                        <polygon points="139,421 185,421 191,453 133,453" />
+                        <polygon points="145,120 169,130 177,205 157,215" />
+                        <polygon points="34,119 56,127 49,160 23,151" />
+                        <polygon points="164,119 186,127 197,151 171,160" />
+                    </g>
+                </g>
+
+                <g class="mecha mecha-two">
+                    <g class="mecha-shape">
+                        <polygon points="92,65 116,24 140,65 132,105 100,105" />
+                        <polygon points="105,27 116,0 127,27" />
+                        <rect x="102" y="74" width="28" height="8" />
+                        <polygon points="84,112 148,112 169,180 151,229 81,229 63,180" />
+                        <polygon points="91,122 141,122 132,165 100,165" />
+                        <polygon points="105,173 129,173 138,218 96,218" />
+                        <polygon points="64,122 31,105 9,144 26,193 69,184" />
+                        <polygon points="148,122 181,105 203,144 186,193 143,184" />
+                        <polygon points="27,194 58,188 63,277 39,301 18,273" />
+                        <polygon points="185,194 154,188 149,277 173,301 194,273" />
+                        <polygon points="82,229 150,229 143,265 88,265" />
+                        <polygon points="88,265 116,265 108,349 91,349" />
+                        <polygon points="116,265 144,265 161,349 144,349" />
+                        <polygon points="91,349 108,349 113,440 75,440 67,421" />
+                        <polygon points="144,349 161,349 185,421 177,440 139,440" />
+                        <polygon points="67,421 113,421 119,453 61,453" />
+                        <polygon points="139,421 185,421 191,453 133,453" />
+                        <polygon points="145,120 169,130 177,205 157,215" />
+                    </g>
+                </g>
+            </svg>
+        </div>
+
+        <header class="command-header">
+            <div class="header-inner">
+                <a class="brand" asp-controller="Home" asp-action="Index" aria-label="Portfolio home">
+                    <span class="brand-mark">N</span>
+                    <span class="brand-copy">
+                        <strong>PORTFOLIO</strong>
+                        <small>NEO ZEON ARCHIVE</small>
+                    </span>
+                </a>
+
+                <div class="header-status">
+                    <span class="status-light"></span>
+                    <span>ARCHIVE SYSTEM ONLINE</span>
+                </div>
+
+                <nav class="main-nav" aria-label="Main navigation">
+                    <a asp-controller="Home" asp-action="Index">Overview</a>
+
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <a asp-controller="Courses" asp-action="Index">Courses</a>
+                        <a asp-controller="Projects" asp-action="Index">Projects</a>
+                        <a asp-controller="Images" asp-action="Index">Images</a>
+
+                        <span class="editor-badge">EDITOR ACCESS</span>
+
+                        <form asp-controller="Account" asp-action="Logout" method="post" class="nav-form">
+                            <button type="submit" class="nav-signout">Sign out</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a class="login-link" asp-controller="Account" asp-action="Login">Editor Login</a>
+                    }
+                </nav>
+            </div>
+        </header>
+
+        <main class="page-main">
+            @if (TempData["Success"] != null)
+            {
+                <div class="system-alert success-alert" role="status">
+                    <span class="alert-mark">+</span>
+                    @TempData["Success"]
+                </div>
+            }
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="system-alert error-alert" role="alert">
+                    <span class="alert-mark">!</span>
+                    @TempData["Error"]
+                </div>
+            }
+
+            @RenderBody()
+        </main>
+
+        <footer class="command-footer">
+            <div class="footer-inner">
+                <span>NEO ZEON ARCHIVE <b>///</b> PERSONAL DATABASE</span>
+                <span>© @DateTime.Now.Year PORTFOLIO SYSTEM</span>
+            </div>
+        </footer>
+    </div>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

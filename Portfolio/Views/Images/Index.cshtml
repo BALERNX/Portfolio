@@ -1,0 +1,56 @@
+﻿@model List<ProjectImage>
+
+@{
+    ViewData["Title"] = "Manage Images";
+}
+
+<div class="section-heading">
+
+    <div>
+        <span class="section-label">EDITOR PANEL</span>
+        <h1>Manage Images</h1>
+        <p class="muted">@Model.Count images in your portfolio.</p>
+    </div>
+
+    <a asp-action="Create" class="btn-primary-custom">
+        + Add Image
+    </a>
+
+</div>
+
+<div class="grid">
+
+    @foreach (var image in Model)
+    {
+        <article class="portfolio-card">
+
+            <img src="@image.Url"
+                 alt="@image.ProjectTitle"
+                 class="cover" />
+
+            <h3>@image.ProjectTitle</h3>
+
+            <p>Image order: @image.SortOrder</p>
+
+            <a asp-action="Edit"
+               asp-route-id="@image.ImageId"
+               class="btn btn-outline-primary btn-sm">
+                Edit
+            </a>
+
+            <form asp-action="Delete"
+                  asp-route-id="@image.ImageId"
+                  method="post"
+                  class="inline"
+                  onsubmit="return confirm('Delete this image?');">
+
+                <button class="btn btn-outline-danger btn-sm">
+                    Delete
+                </button>
+
+            </form>
+
+        </article>
+    }
+
+</div>

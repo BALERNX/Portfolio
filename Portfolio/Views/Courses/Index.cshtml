@@ -1,0 +1,72 @@
+﻿@model List<Portfolio.Models.Course>
+
+@{
+    ViewData["Title"] = "Manage Courses";
+}
+
+<div class="section-heading">
+
+    <div>
+        <span class="section-label">EDITOR PANEL</span>
+        <h1>Manage Courses</h1>
+        <p class="muted">@Model.Count courses in your portfolio.</p>
+    </div>
+
+    <a asp-action="Create"
+       class="btn-primary-custom">
+        + Add Course
+    </a>
+
+</div>
+
+<div class="table-responsive">
+
+    <table class="table table-hover">
+
+        <thead>
+            <tr>
+                <th>Code</th>
+                <th>Course Title</th>
+                <th>Term</th>
+                <th>Projects</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var c in Model)
+            {
+                <tr>
+                    <td><strong>@c.Code</strong></td>
+                    <td>@c.Title</td>
+                    <td>@c.Term</td>
+                    <td>@c.ProjectCount</td>
+
+                    <td>
+                        <a asp-action="Edit"
+                           asp-route-id="@c.CourseId"
+                           class="btn btn-sm btn-outline-primary">
+                            Edit
+                        </a>
+
+                        <form asp-action="Delete"
+                              asp-route-id="@c.CourseId"
+                              method="post"
+                              class="inline"
+                              onsubmit="return confirm('Delete this course?');">
+
+                            <button class="btn btn-sm btn-outline-danger">
+                                Delete
+                            </button>
+
+                        </form>
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>

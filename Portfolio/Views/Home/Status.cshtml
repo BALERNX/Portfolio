@@ -1,0 +1,27 @@
+﻿@{
+    ViewData["Title"] = "Page Not Found";
+    int code = ViewBag.Code ?? 404;
+}
+
+<section class="error-page">
+
+    <span class="section-label">HTTP ERROR</span>
+
+    <h1>@code</h1>
+
+    @if (code == 404)
+    {
+        <p>The page or record you requested could not be found.</p>
+    }
+    else
+    {
+        <p>Your request could not be completed.</p>
+    }
+
+    <a asp-controller="Home"
+       asp-action="Index"
+       class="btn-primary-custom">
+        Back to Home
+    </a>
+
+</section>

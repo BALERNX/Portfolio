@@ -1,0 +1,86 @@
+﻿@model Course
+
+@{
+    bool editing = Model.CourseId > 0;
+    ViewData["Title"] = editing ? "Edit Course" : "Add Course";
+}
+
+<section class="form-card">
+
+    <span class="section-label">COURSE MANAGEMENT</span>
+
+    <h1>@ViewData["Title"]</h1>
+
+    <form asp-action="@(editing ? "Edit" : "Create")"
+          asp-route-id="@Model.CourseId"
+          method="post">
+
+        <div asp-validation-summary="All"
+             class="text-danger mb-3">
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Code" class="form-label">
+                Course Code
+            </label>
+
+            <input asp-for="Code"
+                   class="form-control"
+                   placeholder="Example: DBMS" />
+
+            <span asp-validation-for="Code"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label">
+                Course Title
+            </label>
+
+            <input asp-for="Title"
+                   class="form-control"
+                   placeholder="Enter course title" />
+
+            <span asp-validation-for="Title"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Term" class="form-label">
+                Semester / Term
+            </label>
+
+            <input asp-for="Term"
+                   class="form-control"
+                   placeholder="1st Semester SY 2026-2027" />
+
+            <span asp-validation-for="Term"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">
+                Description
+            </label>
+
+            <textarea asp-for="Description"
+                      class="form-control"
+                      rows="4"></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary-custom">
+            @(editing ? "Save Changes" : "Add Course")
+        </button>
+
+        <a asp-action="Index"
+           class="btn-secondary-custom">
+            Cancel
+        </a>
+
+    </form>
+
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

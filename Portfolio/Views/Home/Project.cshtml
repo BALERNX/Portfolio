@@ -1,0 +1,71 @@
+﻿@model Portfolio.Models.Project
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<section class="section">
+    <span class="section-label">PROJECT FILE /// @Model.CourseCode</span>
+
+    <h1>@Model.Title</h1>
+
+    <p class="muted">
+        Year: @Model.YearCompleted
+        <span> | </span>
+        Status: @Model.Status
+    </p>
+
+    <p>@Model.Summary</p>
+
+    @if (!string.IsNullOrWhiteSpace(Model.VideoUrl))
+    {
+        <p>
+            <a href="@Model.VideoUrl"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="card-link">
+                Open Project Video →
+            </a>
+        </p>
+    }
+
+    <h2 class="mt-5">Project Images</h2>
+
+    @if (Model.Images != null && Model.Images.Count > 0)
+    {
+        <div class="grid">
+            @foreach (var image in Model.Images)
+            {
+                <article class="portfolio-card">
+                    <img src="@image.Url"
+                         alt="Image for @Model.Title"
+                         style="display:block; width:100%; height:250px; object-fit:cover;" />
+                </article>
+            }
+        </div>
+    }
+    else if (!string.IsNullOrWhiteSpace(Model.CoverUrl))
+    {
+        <img src="@Model.CoverUrl"
+             alt="Cover image for @Model.Title"
+             style="display:block; width:100%; max-width:900px; height:auto; object-fit:cover;" />
+    }
+    else
+    {
+        <p class="muted">No images have been added to this project.</p>
+    }
+
+    @if (Model.DueDate.HasValue)
+    {
+        <p class="mt-4">
+            <strong>Due date:</strong>
+            @Model.DueDate.Value.ToString("MMMM dd, yyyy")
+        </p>
+    }
+
+    <a asp-controller="Home"
+       asp-action="Index"
+       class="btn-secondary-custom">
+        ← Back to Home
+    </a>
+</section>

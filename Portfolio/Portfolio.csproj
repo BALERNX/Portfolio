@@ -8,7 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Properties\Projects\" />
+    <Folder Include="SQL\" />
   </ItemGroup>
 
   <ItemGroup>

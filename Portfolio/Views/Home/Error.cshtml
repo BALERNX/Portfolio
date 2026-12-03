@@ -1,0 +1,22 @@
+﻿@{
+    ViewData["Title"] = "Something Went Wrong";
+}
+
+<section class="error-page">
+
+    <span class="section-label">ERROR</span>
+
+    <h1>Something went wrong.</h1>
+
+    <p>
+        We encountered an unexpected problem while processing your request.
+        Please try again later.
+    </p>
+
+    <a asp-controller="Home"
+       asp-action="Index"
+       class="btn-primary-custom">
+        Return to Home
+    </a>
+
+</section>
